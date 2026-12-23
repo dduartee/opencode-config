@@ -1,0 +1,54 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "plugins": [
+    "opencode-deepseek-search",
+    "~/.config/opencode/dduartee--recap-sidebar"
+  ],
+  "mcp": {
+    "servers": {
+      "mind": {
+        "type": "local",
+        "command": [
+          "mind",
+          "mcp"
+        ],
+        "disabled": false,
+        "environment": {
+          "MIND_RAG": "true",
+          "OPENAI_API_KEY": ""
+        }
+      },
+      "chrome-devtools": {
+        "type": "local",
+        "command": [
+          "npx",
+          "-y",
+          "chrome-devtools-mcp@latest"
+        ],
+        "disabled": false
+      },
+      "paper": {
+        "type": "local",
+        "command": [
+          "paper",
+          "mcp"
+        ],
+        "disabled": false
+      },
+      "open-pencil": {
+        "type": "local",
+        "command": [
+          "openpencil-mcp"
+        ],
+        "disabled": false
+      }
+    }
+  },
+  "providers": {
+    "deepseek": {
+      "models": {
+        "deepseek-flash": {}
+      }
+    }
+  }
+}

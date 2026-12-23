@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="660" viewBox="0 0 520 660" font-family="'JetBrains Mono','Fira Code',monospace">
+  <rect width="520" height="660" fill="#12091c"/>
+  <text x="24" y="34" fill="#e2e8f0" font-size="16" font-weight="700">git sidebar — protótipo (escopo B)</text>
+  <text x="24" y="54" fill="#64748b" font-size="11">sidebar.content · 46 col · poll 5s · fonte: git status --porcelain=v2</text>
+
+  <!-- A: normal -->
+  <g>
+    <rect x="24" y="76" width="472" height="128" rx="8" fill="#1a1030" stroke="#2dd4bf" stroke-width="1"/>
+    <text x="40" y="98" fill="#2dd4bf" font-size="11" font-weight="700">A · normal (worktree, detached, limpo)</text>
+    <text x="40" y="126" fill="#38bdf8" font-size="14">▸ git · home wt</text>
+    <text x="40" y="148" fill="#f5c542" font-size="14">detached@77572c3 ⌂ sem upstream</text>
+    <text x="40" y="170" fill="#22c55e" font-size="14">+0 *0 ?0 ⚑0 · limpo ✓</text>
+    <text x="40" y="192" fill="#64748b" font-size="13">last 77572c3 docs: spec/plan do… · 51m</text>
+  </g>
+
+  <!-- B: sujo -->
+  <g>
+    <rect x="24" y="222" width="472" height="148" rx="8" fill="#1a1030" stroke="#38bdf8" stroke-width="1"/>
+    <text x="40" y="244" fill="#38bdf8" font-size="11" font-weight="700">B · trabalho sujo + sync</text>
+    <text x="40" y="272" fill="#38bdf8" font-size="14">▸ git · api</text>
+    <text x="40" y="294" fill="#f5c542" font-size="14">feature/x ↑2 ↓1</text>
+    <text x="40" y="316" fill="#f5c542" font-size="14">+1 *4 ?3 ⚑2</text>
+    <text x="40" y="338" fill="#64748b" font-size="13">last a1b9f3e fix: loop no refresh · 2 hours</text>
+    <text x="40" y="358" fill="#64748b" font-size="13">session ses_f0c543376ffeagXQ5U7We5UynK</text>
+  </g>
+
+  <!-- C: alerta -->
+  <g>
+    <rect x="24" y="390" width="472" height="170" rx="8" fill="#1a1030" stroke="#ef4444" stroke-width="2"/>
+    <text x="40" y="412" fill="#ef4444" font-size="11" font-weight="700">C · operação pendente (primeira linha, vermelho)</text>
+    <text x="40" y="442" fill="#ef4444" font-size="14" font-weight="700">⚠ rebase em andamento — não troque de branch</text>
+    <text x="40" y="466" fill="#38bdf8" font-size="14">▸ git · api wt</text>
+    <text x="40" y="488" fill="#f5c542" font-size="14">main ↑1</text>
+    <text x="40" y="510" fill="#ef4444" font-size="14">+0 *7 ?1 ⚑0 ✖2</text>
+    <text x="40" y="532" fill="#64748b" font-size="13">last 9c1d0aa rebase: wip sessão 4 · 10 minutes ago</text>
+    <text x="40" y="552" fill="#64748b" font-size="13">session ses_f0c543376ffeagXQ5U7We5UynK</text>
+  </g>
+
+  <!-- legenda -->
+  <g font-size="11">
+    <text x="24" y="594" fill="#64748b">cores: #38bdf8 repo · #22c55e limpo · #f5c542 atenção · #ef4444 perigo · #64748b dim</text>
+    <text x="24" y="614" fill="#64748b">símbolos: +staged  *unstaged  ?untracked  ⚑stash  ✖conflito  ↑ahead  ↓behind  ⌂sem upstream  wt=worktree</text>
+    <text x="24" y="636" fill="#64748b">zeros NÃO escondidos (dor das issues VS Code #59465) · session id completo p/ scripts/sessao.sh</text>
+  </g>
+</svg>

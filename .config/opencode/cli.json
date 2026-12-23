@@ -1,0 +1,40 @@
+{
+  "$schema": "https://opencode.ai/v2/cli.json",
+  "plugins": [
+    "~/.config/opencode/dduartee--go-usage-sidebar",
+    "~/.config/opencode/dduartee--git-sidebar",
+    "~/.config/opencode/dduartee--session-sidebar",
+    "~/.config/opencode/dduartee--recap-sidebar",
+    "~/.config/opencode/dduartee--sys-stats-sidebar"
+  ],
+  "theme": {
+    "name": "nord"
+  },
+  "diffs": {
+    "wrap": "word",
+    "view": "auto"
+  },
+  "session": {
+    "sidebar": "auto",
+    "scrollbar": false,
+    "thinking": "hide",
+    "markdown": "rendered",
+    "grouping": "auto",
+    "image_preview": false,
+    "tps": true,
+    "permissions": "autoaccept",
+    "verbosity": "medium"
+  },
+  "animations": true,
+  "tabs": {
+    "mode": "on",
+    "scope": "cwd",
+    "layout": "horizontal",
+    "indicators": "numbers"
+  },
+  "prompt": {
+    "paste": "compact",
+    "image_preview": true,
+    "editor": true
+  }
+}
