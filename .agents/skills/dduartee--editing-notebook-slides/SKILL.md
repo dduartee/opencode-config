@@ -38,7 +38,7 @@ Chame pelo interpretador do projeto, a partir da pasta do caderno:
 
 `.venv/bin/python ~/.agents/skills/dduartee--editing-notebook-slides/runge.py preview runge_novo.ipynb`
 
-Ações: `check` (padrão), `render`, `preview`.
+Ações: `check` (padrão), `render`, `preview`. O HTML e a prévia vão para a pasta do caderno; para usar outra pasta, defina `RUNGE_MATERIAL`.
 
 `editar.py` também é fixo: aplica `inserir`/`substituir`/`remover` por índice com `assert` de tipo, texto e ausência, lendo o trecho de um arquivo.
 

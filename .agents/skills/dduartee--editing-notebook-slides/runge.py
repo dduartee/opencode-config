@@ -16,7 +16,6 @@ import nbformat
 from nbclient import NotebookClient
 
 PADRAO = "runge_feito.ipynb"
-MATERIAL = os.path.expanduser("~/Documents/00-materiais/runge")
 PORTA = 8137
 
 
@@ -102,20 +101,25 @@ def verificar(caminho):
     return True
 
 
-def converter(caminho):
+def resolver_material(caminho):
+    return os.path.abspath(os.environ.get("RUNGE_MATERIAL")
+                           or os.path.dirname(os.path.abspath(caminho)) or ".")
+
+
+def converter(caminho, material):
     subprocess.run([sys.executable, "-m", "nbconvert", "--to", "html",
-                    "--embed-images", "--output-dir", MATERIAL, caminho],
+                    "--embed-images", "--output-dir", material, caminho],
                    check=True, capture_output=True)
 
 
-def servidor():
+def servidor(material):
     try:
         urllib.request.urlopen(f"http://127.0.0.1:{PORTA}/", timeout=1)
         return
     except OSError:
         pass
     subprocess.Popen([sys.executable, "-m", "http.server", str(PORTA),
-                      "--bind", "127.0.0.1", "--directory", MATERIAL],
+                      "--bind", "127.0.0.1", "--directory", material],
                      stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
                      start_new_session=True)
     print(f"servidor iniciado na porta {PORTA}")
@@ -129,11 +133,12 @@ def main():
         sys.exit(1)
     if acao == "check":
         return
-    converter(caminho)
+    material = resolver_material(caminho)
+    converter(caminho, material)
     nome = os.path.splitext(os.path.basename(caminho))[0] + ".html"
-    print(f"HTML: {MATERIAL}/{nome}")
+    print(f"HTML: {os.path.join(material, nome)}")
     if acao == "preview":
-        servidor()
+        servidor(material)
         print(f"Prévia: http://127.0.0.1:{PORTA}/{nome}")
         print("No Playwright: navegar, esperar MathJax, tirar screenshot e ler a imagem.")
 
