@@ -1,7 +1,6 @@
 {
   "$schema": "https://opencode.ai/v2/cli.json",
   "plugins": [
-    "~/.config/opencode/dduartee--go-usage-sidebar",
     "~/.config/opencode/dduartee--git-sidebar",
     "~/.config/opencode/dduartee--session-sidebar",
     "~/.config/opencode/dduartee--recap-sidebar",
